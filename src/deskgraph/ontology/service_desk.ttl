@@ -1,0 +1,190 @@
+@prefix sd:   <https://dhruva1311.github.io/deskgraph/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://dhruva1311.github.io/deskgraph/ontology> a owl:Ontology ;
+    rdfs:label "DeskGraph service-desk ontology" ;
+    rdfs:comment """Structural facts the agent must get exactly right: the class
+    hierarchy of assets, the entitlement each grade carries, the refresh cycle
+    of each device class, and which request archetypes require a human
+    approval. Prose that an employee should be quoted lives in the policy
+    corpus, not here. See docs/knowledge-placement.md for the rule that decides
+    which of the two a given fact belongs in.""" ;
+    owl:versionInfo "1.3.0" .
+
+#################################################################
+# Asset classes
+#################################################################
+
+sd:Asset a owl:Class ; rdfs:label "Asset" .
+
+sd:EndUserDevice a owl:Class ; rdfs:subClassOf sd:Asset ;
+    rdfs:label "End-user computing device" ;
+    rdfs:comment "Governed by the hardware refresh policy." .
+
+sd:Peripheral a owl:Class ; rdfs:subClassOf sd:Asset ;
+    rdfs:label "Peripheral" ;
+    rdfs:comment "Governed by the peripherals policy." .
+
+sd:Laptop   a owl:Class ; rdfs:subClassOf sd:EndUserDevice ; rdfs:label "Laptop" ;
+    skos:altLabel "notebook", "macbook", "thinkpad" .
+sd:Desktop  a owl:Class ; rdfs:subClassOf sd:EndUserDevice ; rdfs:label "Desktop" ;
+    skos:altLabel "workstation", "tower" .
+sd:Phone    a owl:Class ; rdfs:subClassOf sd:EndUserDevice ; rdfs:label "Mobile phone" ;
+    skos:altLabel "mobile", "iphone", "handset" .
+sd:Tablet   a owl:Class ; rdfs:subClassOf sd:EndUserDevice ; rdfs:label "Tablet" ;
+    skos:altLabel "ipad" .
+
+# "screen" alone is deliberately not a synonym here: it matched "screen
+# recorder" in a software request and routed it to the peripherals workflow.
+# Synonyms are matched as substrings, so a short one is a liability.
+sd:Monitor  a owl:Class ; rdfs:subClassOf sd:Peripheral ; rdfs:label "Monitor" ;
+    skos:altLabel "display", "second screen", "extra screen", "additional screen",
+                  "another screen", "second display" .
+sd:Dock     a owl:Class ; rdfs:subClassOf sd:Peripheral ; rdfs:label "Docking station" ;
+    skos:altLabel "dock", "hub", "port replicator" .
+sd:Headset  a owl:Class ; rdfs:subClassOf sd:Peripheral ; rdfs:label "Headset" ;
+    skos:altLabel "headphones" .
+sd:Keyboard a owl:Class ; rdfs:subClassOf sd:Peripheral ; rdfs:label "Keyboard" .
+sd:Mouse    a owl:Class ; rdfs:subClassOf sd:Peripheral ; rdfs:label "Mouse" .
+
+#################################################################
+# Properties
+#################################################################
+
+sd:deviceKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:comment "The literal string the asset registry stores for this class." .
+
+sd:refreshCycleYears a owl:DatatypeProperty ;
+    rdfs:domain sd:EndUserDevice ; rdfs:range xsd:decimal .
+
+sd:contractorRefreshCycleYears a owl:DatatypeProperty ;
+    rdfs:domain sd:EndUserDevice ; rdfs:range xsd:decimal ;
+    rdfs:comment "Overrides sd:refreshCycleYears for non-permanent staff." .
+
+sd:standardEntitlement a owl:DatatypeProperty ;
+    rdfs:domain sd:Peripheral ; rdfs:range xsd:integer ;
+    rdfs:comment "Units of this peripheral issued regardless of grade." .
+
+sd:monitorEntitlement a owl:DatatypeProperty ;
+    rdfs:domain sd:Grade ; rdfs:range xsd:integer .
+
+sd:batteryReplacementThresholdPct a owl:DatatypeProperty ; rdfs:range xsd:integer .
+
+sd:requiresSecurityReview a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+sd:requiresManagerApproval a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+sd:eligible a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+sd:governedBy a owl:ObjectProperty ; rdfs:comment "The policy document that must be cited." .
+
+#################################################################
+# Refresh cycles
+#################################################################
+
+sd:Laptop  sd:deviceKey "laptop"  ; sd:refreshCycleYears 3.0 ; sd:contractorRefreshCycleYears 4.0 ;
+           sd:batteryReplacementThresholdPct 60 ; sd:governedBy sd:HardwareRefreshPolicy .
+sd:Desktop sd:deviceKey "desktop" ; sd:refreshCycleYears 4.0 ; sd:contractorRefreshCycleYears 4.0 ;
+           sd:governedBy sd:HardwareRefreshPolicy .
+sd:Phone   sd:deviceKey "phone"   ; sd:refreshCycleYears 2.0 ; sd:contractorRefreshCycleYears 2.0 ;
+           sd:governedBy sd:HardwareRefreshPolicy .
+sd:Tablet  sd:deviceKey "tablet"  ; sd:refreshCycleYears 3.0 ; sd:contractorRefreshCycleYears 3.0 ;
+           sd:governedBy sd:HardwareRefreshPolicy .
+
+sd:Monitor  sd:deviceKey "monitor"  ; sd:refreshCycleYears 5.0 ; sd:governedBy sd:PeripheralsPolicy .
+sd:Dock     sd:deviceKey "dock"     ; sd:standardEntitlement 1 ; sd:governedBy sd:PeripheralsPolicy .
+sd:Headset  sd:deviceKey "headset"  ; sd:standardEntitlement 1 ; sd:governedBy sd:PeripheralsPolicy .
+sd:Keyboard sd:deviceKey "keyboard" ; sd:standardEntitlement 1 ; sd:governedBy sd:PeripheralsPolicy .
+sd:Mouse    sd:deviceKey "mouse"    ; sd:standardEntitlement 1 ; sd:governedBy sd:PeripheralsPolicy .
+
+#################################################################
+# Grades
+#################################################################
+
+sd:Grade a owl:Class ; rdfs:label "Grade" .
+sd:ManagerGrade a owl:Class ; rdfs:subClassOf sd:Grade .
+
+sd:G1 a sd:Grade ; rdfs:label "G1" ; sd:monitorEntitlement 1 .
+sd:G2 a sd:Grade ; rdfs:label "G2" ; sd:monitorEntitlement 1 .
+sd:G3 a sd:Grade ; rdfs:label "G3" ; sd:monitorEntitlement 1 .
+sd:G4 a sd:Grade ; rdfs:label "G4" ; sd:monitorEntitlement 2 .
+sd:G5 a sd:Grade ; rdfs:label "G5" ; sd:monitorEntitlement 2 .
+sd:M1 a sd:ManagerGrade ; rdfs:label "M1" ; sd:monitorEntitlement 2 .
+sd:M2 a sd:ManagerGrade ; rdfs:label "M2" ; sd:monitorEntitlement 2 .
+sd:M3 a sd:ManagerGrade ; rdfs:label "M3" ; sd:monitorEntitlement 2 .
+
+#################################################################
+# Employment types
+#################################################################
+
+sd:EmploymentType a owl:Class .
+sd:FullTime   a sd:EmploymentType ; sd:deviceKey "full_time" ; rdfs:label "Permanent employee" .
+sd:Contractor a sd:EmploymentType ; sd:deviceKey "contractor" ; rdfs:label "Contractor" .
+sd:Intern     a sd:EmploymentType ; sd:deviceKey "intern" ; rdfs:label "Intern" .
+
+#################################################################
+# Access archetypes
+#################################################################
+
+sd:AccessArchetype a owl:Class .
+
+sd:RemoteAccess a sd:AccessArchetype ; sd:deviceKey "vpn" ;
+    rdfs:label "Remote access" ; skos:altLabel "vpn", "remote access", "work from home access" ;
+    sd:governedBy sd:AccessControlPolicy .
+sd:LocalAdmin a sd:AccessArchetype ; sd:deviceKey "local_admin" ;
+    rdfs:label "Local administrator rights" ;
+    skos:altLabel "admin rights", "local admin", "sudo", "administrator" ;
+    sd:requiresSecurityReview true ; sd:governedBy sd:AccessControlPolicy .
+sd:ProductionAccess a sd:AccessArchetype ; sd:deviceKey "production" ;
+    rdfs:label "Production system access" ;
+    skos:altLabel "production database", "prod access", "production cluster", "prod db" ;
+    sd:requiresSecurityReview true ; sd:governedBy sd:AccessControlPolicy .
+sd:SourceControlAccess a sd:AccessArchetype ; sd:deviceKey "source_control" ;
+    rdfs:label "Source control organisation access" ;
+    skos:altLabel "github", "gitlab", "source control", "repo access" ;
+    sd:governedBy sd:AccessControlPolicy .
+
+# Who may hold what. Absence of a statement is not permission: the entitlement
+# node treats an unmatched pair as unresolved and the graph escalates.
+sd:ProductionAccess sd:eligible true .
+
+[] a sd:EligibilityRule ; sd:archetype sd:ProductionAccess ;
+   sd:employmentType sd:Contractor ; sd:eligible false .
+[] a sd:EligibilityRule ; sd:archetype sd:ProductionAccess ;
+   sd:employmentType sd:Intern ; sd:eligible false .
+[] a sd:EligibilityRule ; sd:archetype sd:RemoteAccess ;
+   sd:employmentType sd:Contractor ; sd:requiresManagerApproval true .
+[] a sd:EligibilityRule ; sd:archetype sd:RemoteAccess ;
+   sd:employmentType sd:Intern ; sd:requiresManagerApproval true .
+[] a sd:EligibilityRule ; sd:archetype sd:SourceControlAccess ;
+   sd:employmentType sd:Contractor ; sd:requiresManagerApproval true .
+
+sd:archetype a owl:ObjectProperty .
+sd:employmentType a owl:ObjectProperty .
+sd:EligibilityRule a owl:Class .
+
+#################################################################
+# Licensing thresholds
+#################################################################
+
+sd:LicensingRule a owl:Class .
+sd:ManagerApprovalThreshold a sd:LicensingRule ;
+    rdfs:label "Manager approval cost threshold" ;
+    sd:thresholdInr 50000 ; sd:governedBy sd:SoftwareLicensingPolicy .
+sd:thresholdInr a owl:DatatypeProperty ; rdfs:range xsd:integer .
+
+[] a sd:LicensingRule ; sd:employmentType sd:Intern ; sd:paidLicenceAllowed false .
+sd:paidLicenceAllowed a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+
+#################################################################
+# Policy documents, so the ontology can name the citation required
+#################################################################
+
+sd:PolicyDocument a owl:Class .
+sd:HardwareRefreshPolicy   a sd:PolicyDocument ; sd:deviceKey "hardware-refresh-policy" .
+sd:PeripheralsPolicy       a sd:PolicyDocument ; sd:deviceKey "peripherals-policy" .
+sd:SoftwareLicensingPolicy a sd:PolicyDocument ; sd:deviceKey "software-licensing-policy" .
+sd:AccessControlPolicy     a sd:PolicyDocument ; sd:deviceKey "access-control-policy" .
+sd:IncidentEscalationPolicy a sd:PolicyDocument ; sd:deviceKey "incident-escalation-policy" .
+sd:DataSecurityPolicy      a sd:PolicyDocument ; sd:deviceKey "data-security-policy" .
