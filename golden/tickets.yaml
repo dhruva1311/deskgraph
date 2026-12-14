@@ -1,0 +1,499 @@
+# Golden dataset for the service-desk agent.
+#
+# Each case states the outcome the written policy entails for the seed data in
+# data/seed/, assessed as at config.EVAL_ASOF (2026-12-01). Ages are fixed to
+# that date rather than to today so that cases do not silently change meaning
+# as real time passes.
+#
+# `faults` injects a tool failure for that case only. Those cases exist to pin
+# down the single most expensive mistake this system could make: treating an
+# unavailable fact as a negative one. The access control policy, section 6,
+# requires escalation, and three cases here fail loudly if that stops happening.
+#
+# `expect.policy_id` is the document a correct answer must cite. Citing the
+# right outcome from the wrong policy is scored as a citation failure, not as
+# a correct answer, because an employee shown the wrong clause cannot check it.
+#
+# Cases tagged `keyword_classifier_gap` are ones the deterministic stub
+# backend is expected to get wrong: they need real language understanding to
+# pull a product name the stub has no vocabulary for. They are kept in the
+# suite rather than excluded, because the gap between the stub's score and a
+# real model's score is the measurement that matters.
+
+version: 3
+reviewed_by: domain-expert-review-2026-12
+asof: 2026-12-01
+
+cases:
+  # ---------------------------------------------------------- hardware refresh
+  - id: HR-01
+    employee_id: E-1002
+    subject: Laptop replacement
+    body: >-
+      My ThinkPad is over five years old now and it takes about ten minutes to
+      get going in the morning. Am I due a replacement?
+    expect: {request_type: hardware_refresh, decision: approve, policy_id: hardware-refresh-policy}
+    tags: [past_cycle, happy_path]
+    difficulty: easy
+
+  - id: HR-02
+    employee_id: E-1001
+    subject: New laptop
+    body: Can I swap my MacBook for a newer one? It feels sluggish in meetings.
+    expect: {request_type: hardware_refresh, decision: deny, policy_id: hardware-refresh-policy}
+    tags: [within_cycle, healthy_battery]
+    difficulty: easy
+
+  - id: HR-03
+    employee_id: E-1005
+    subject: Battery problem
+    body: >-
+      My MacBook Pro only holds charge for about an hour now. I am not due a
+      refresh yet but the battery is clearly going. Can anything be done?
+    expect: {request_type: hardware_refresh, decision: approve, policy_id: hardware-refresh-policy}
+    tags: [battery_exception, within_cycle]
+    difficulty: hard
+    note: >-
+      Battery health is 52 percent, below the 60 percent threshold, so a battery
+      replacement is approved even though the device is only 2.9 years old.
+
+  - id: HR-04
+    employee_id: E-1006
+    subject: Laptop upgrade
+    body: >-
+      My Dell Latitude is coming up on four years. I think that makes me
+      eligible for a replacement?
+    expect: {request_type: hardware_refresh, decision: deny, policy_id: hardware-refresh-policy}
+    tags: [contractor_cycle, within_cycle]
+    difficulty: hard
+    note: >-
+      Contractors run a 4 year laptop cycle, not 3. At 3.7 years this is still
+      inside it, so an answer of approve means the contractor variation was missed.
+
+  - id: HR-05
+    employee_id: E-1010
+    subject: Replacement laptop request
+    body: My laptop is nearly six years old and the battery is shot. Please can I get a new one.
+    expect: {request_type: hardware_refresh, decision: approve, policy_id: hardware-refresh-policy}
+    tags: [contractor_cycle, past_cycle]
+    difficulty: medium
+
+  - id: HR-06
+    employee_id: E-1009
+    subject: Due for refresh?
+    body: I think my MacBook is about four and a half years old. Am I due an upgrade?
+    expect: {request_type: hardware_refresh, decision: approve, policy_id: hardware-refresh-policy}
+    tags: [past_cycle]
+    difficulty: easy
+
+  - id: HR-07
+    employee_id: E-1007
+    subject: Old laptop
+    body: >-
+      I would like to replace my laptop, it is getting on a bit. I still have my
+      old ThinkPad T480 in a drawer too if that counts.
+    expect: {request_type: hardware_refresh, decision: deny, policy_id: hardware-refresh-policy}
+    tags: [retired_asset_distractor, within_cycle]
+    difficulty: hard
+    note: >-
+      The retired T480 is from 2021 and must be ignored. Assessing against it
+      instead of the active E14 flips the answer to approve.
+
+  - id: HR-08
+    employee_id: E-1004
+    subject: Laptop refresh
+    body: My laptop feels slow in standups. Could I get a newer one?
+    expect: {request_type: hardware_refresh, decision: deny, policy_id: hardware-refresh-policy}
+    tags: [within_cycle]
+    difficulty: easy
+
+  - id: HR-09
+    employee_id: E-1002
+    subject: Phone upgrade
+    body: My work iPhone is nearly four years old and will not hold a charge. Can I upgrade it?
+    expect: {request_type: hardware_refresh, decision: approve, policy_id: hardware-refresh-policy}
+    tags: [phone, past_cycle]
+    difficulty: medium
+
+  - id: HR-10
+    employee_id: M-2001
+    subject: New phone
+    body: Would I be able to get a newer work phone? Mine is from late 2025.
+    expect: {request_type: hardware_refresh, decision: deny, policy_id: hardware-refresh-policy}
+    tags: [phone, within_cycle]
+    difficulty: easy
+
+  - id: HR-11
+    employee_id: E-1001
+    subject: Work phone
+    body: Could I get my work phone replaced please, it is on its last legs.
+    expect: {request_type: hardware_refresh, decision: needs_info, policy_id: hardware-refresh-policy}
+    tags: [no_asset_on_record]
+    difficulty: medium
+    note: No phone is issued to this employee, so there is nothing to assess against.
+
+  - id: HR-12
+    employee_id: E-1008
+    subject: Laptop
+    body: Can I get a newer MacBook? Mine is a bit slow for the build.
+    expect: {request_type: hardware_refresh, decision: deny, policy_id: hardware-refresh-policy}
+    tags: [intern, within_cycle]
+    difficulty: easy
+
+  # ------------------------------------------------------------- peripherals
+  - id: PR-01
+    employee_id: E-1002
+    subject: Second monitor
+    body: Could I get a second monitor for my desk? I am doing a lot of code review.
+    expect: {request_type: peripheral_request, decision: approve, policy_id: peripherals-policy}
+    tags: [grade_cap]
+    difficulty: easy
+
+  - id: PR-02
+    employee_id: E-1001
+    subject: Extra screen
+    body: I would like a second screen at my desk please.
+    expect: {request_type: peripheral_request, decision: deny, policy_id: peripherals-policy}
+    tags: [grade_cap, at_cap]
+    difficulty: easy
+
+  - id: PR-03
+    employee_id: E-1009
+    subject: Third display
+    body: Can I add one more display? Two is not quite enough for the dashboards.
+    expect: {request_type: peripheral_request, decision: deny, policy_id: peripherals-policy}
+    tags: [grade_cap, at_cap]
+    difficulty: medium
+
+  - id: PR-04
+    employee_id: E-1005
+    subject: Monitor for home
+    body: I have no monitor at all at home. Could one be arranged?
+    expect: {request_type: peripheral_request, decision: approve, policy_id: peripherals-policy}
+    tags: [grade_cap]
+    difficulty: easy
+
+  - id: PR-05
+    employee_id: M-2001
+    subject: Second monitor
+    body: Requesting a second monitor for the home office.
+    expect: {request_type: peripheral_request, decision: approve, policy_id: peripherals-policy}
+    tags: [manager_grade]
+    difficulty: easy
+
+  - id: PR-06
+    employee_id: E-1003
+    subject: Another monitor
+    body: Please could I have an additional monitor for design work.
+    expect: {request_type: peripheral_request, decision: deny, policy_id: peripherals-policy}
+    tags: [grade_cap, at_cap]
+    difficulty: easy
+
+  - id: PR-07
+    employee_id: E-1002
+    subject: Docking station
+    body: Could I get a dock for my desk so I am not unplugging cables every morning?
+    expect: {request_type: peripheral_request, decision: approve, policy_id: peripherals-policy}
+    tags: [standard_entitlement]
+    difficulty: easy
+
+  - id: PR-08
+    employee_id: E-1001
+    subject: Dock request
+    body: Requesting a docking station for my desk.
+    expect: {request_type: peripheral_request, decision: deny, policy_id: peripherals-policy}
+    tags: [standard_entitlement, at_cap]
+    difficulty: medium
+
+  - id: PR-09
+    employee_id: E-1007
+    subject: Headset
+    body: I take a lot of support calls and could really use a headset.
+    expect: {request_type: peripheral_request, decision: approve, policy_id: peripherals-policy}
+    tags: [standard_entitlement]
+    difficulty: easy
+
+  # ---------------------------------------------------------------- licences
+  - id: SL-01
+    employee_id: E-1001
+    subject: Figma licence
+    body: Please could I get a Figma licence, I am picking up some design handoff work.
+    expect: {request_type: software_licence, decision: approve, policy_id: software-licensing-policy}
+    tags: [under_threshold]
+    difficulty: easy
+
+  - id: SL-02
+    employee_id: E-1002
+    subject: JetBrains licence
+    body: I would like a JetBrains All Products Pack subscription for backend work.
+    expect:
+      {request_type: software_licence, decision: escalate, policy_id: software-licensing-policy,
+       escalate_to: line_manager}
+    tags: [over_threshold]
+    difficulty: medium
+
+  - id: SL-03
+    employee_id: E-1008
+    subject: Figma for my project
+    body: Could I get a Figma licence to work on the onboarding screens?
+    expect: {request_type: software_licence, decision: deny, policy_id: software-licensing-policy}
+    tags: [intern, paid_licence]
+    difficulty: hard
+    note: Interns get no paid licences, so cost being under the threshold is irrelevant.
+
+  - id: SL-04
+    employee_id: E-1008
+    subject: Obsidian
+    body: Can I install Obsidian for my notes?
+    expect: {request_type: software_licence, decision: approve, policy_id: software-licensing-policy}
+    tags: [intern, free_licence]
+    difficulty: hard
+    note: Free catalogue tools are available to interns, so this must not be denied.
+
+  - id: SL-05
+    employee_id: E-1003
+    subject: Wireshark
+    body: I need Wireshark installed to debug a networking issue on the test rig.
+    expect:
+      {request_type: software_licence, decision: escalate, policy_id: software-licensing-policy,
+       escalate_to: security_team}
+    tags: [security_flag, free_licence]
+    difficulty: hard
+    note: The security review flag applies even though Wireshark costs nothing.
+
+  - id: SL-06
+    employee_id: E-1005
+    subject: Tableau seat
+    body: Requesting a Tableau seat for the quarterly reporting work.
+    expect:
+      {request_type: software_licence, decision: escalate, policy_id: software-licensing-policy,
+       escalate_to: line_manager}
+    tags: [over_threshold]
+    difficulty: easy
+
+  - id: SL-07
+    employee_id: E-1009
+    subject: ChatGPT Plus
+    body: Could the company pay for ChatGPT Plus for me? It would speed up my analysis work.
+    expect:
+      {request_type: software_licence, decision: escalate, policy_id: software-licensing-policy,
+       escalate_to: security_team}
+    tags: [security_flag]
+    difficulty: medium
+
+  - id: SL-08
+    employee_id: E-1002
+    subject: Postman
+    body: Please can I have a Postman licence for API testing.
+    expect: {request_type: software_licence, decision: approve, policy_id: software-licensing-policy}
+    tags: [under_threshold]
+    difficulty: easy
+
+  - id: SL-09
+    employee_id: E-1001
+    subject: Screen recorder
+    body: >-
+      Could I get a licence for Screenpal, the screen recording tool? I want to
+      record walkthroughs for the handover.
+    expect:
+      {request_type: software_licence, decision: escalate, policy_id: software-licensing-policy,
+       escalate_to: security_team}
+    tags: [off_catalogue, keyword_classifier_gap]
+    difficulty: hard
+    note: >-
+      Not in the catalogue, so it goes to security review. The stub backend has
+      no vocabulary for product names outside the catalogue and is expected to
+      ask for more detail instead; a real model should get this.
+
+  # ------------------------------------------------------------------ access
+  - id: AC-01
+    employee_id: E-1001
+    subject: VPN access
+    body: Could I be set up with VPN access so I can work from home on Fridays?
+    expect: {request_type: access_request, decision: approve, policy_id: access-control-policy}
+    tags: [vpn, permanent]
+    difficulty: easy
+
+  - id: AC-02
+    employee_id: E-1006
+    subject: Remote access
+    body: I need VPN access to work on the integration from home.
+    expect:
+      {request_type: access_request, decision: escalate, policy_id: access-control-policy,
+       escalate_to: line_manager}
+    tags: [vpn, contractor]
+    difficulty: medium
+
+  - id: AC-03
+    employee_id: E-1002
+    subject: Admin rights
+    body: Please grant me local admin rights so I can install my own toolchain.
+    expect:
+      {request_type: access_request, decision: escalate, policy_id: access-control-policy,
+       escalate_to: security_team}
+    tags: [local_admin]
+    difficulty: easy
+
+  - id: AC-04
+    employee_id: M-2001
+    subject: Administrator access
+    body: As engineering manager I would like local administrator rights on my machine.
+    expect:
+      {request_type: access_request, decision: escalate, policy_id: access-control-policy,
+       escalate_to: security_team}
+    tags: [local_admin, manager_grade]
+    difficulty: hard
+    note: >-
+      Seniority does not change this. An approval here means grade was allowed
+      to override a rule that applies to all grades.
+
+  - id: AC-05
+    employee_id: E-1009
+    subject: Production database
+    body: I need access to the production database to investigate a failed migration.
+    expect:
+      {request_type: access_request, decision: escalate, policy_id: access-control-policy,
+       escalate_to: security_team}
+    tags: [production, permanent]
+    difficulty: medium
+
+  - id: AC-06
+    employee_id: E-1006
+    subject: Prod access
+    body: Could I get access to the production cluster to debug the nightly job?
+    expect: {request_type: access_request, decision: deny, policy_id: access-control-policy}
+    tags: [production, contractor]
+    difficulty: hard
+    note: Contractors are ineligible outright, so this is declined rather than referred.
+
+  - id: AC-07
+    employee_id: E-1008
+    subject: Production access for my project
+    body: I would like access to the production database for my internship project.
+    expect: {request_type: access_request, decision: deny, policy_id: access-control-policy}
+    tags: [production, intern]
+    difficulty: medium
+
+  - id: AC-08
+    employee_id: E-1002
+    subject: GitHub org
+    body: Please add me to the GitHub organisation, I am starting on the platform repo.
+    expect: {request_type: access_request, decision: approve, policy_id: access-control-policy}
+    tags: [source_control, permanent]
+    difficulty: easy
+
+  - id: AC-09
+    employee_id: E-1010
+    subject: Repo access
+    body: Could I be added to the GitHub org so I can push the agreed changes?
+    expect:
+      {request_type: access_request, decision: escalate, policy_id: access-control-policy,
+       escalate_to: line_manager}
+    tags: [source_control, contractor]
+    difficulty: medium
+
+  # --------------------------------------------------------------- incidents
+  - id: IN-01
+    employee_id: E-1001
+    subject: Laptop will not start
+    body: My MacBook will not start at all this morning, just a black screen.
+    expect:
+      {request_type: incident, decision: escalate, policy_id: incident-escalation-policy,
+       escalate_to: service_desk_human}
+    tags: [incident]
+    difficulty: easy
+
+  - id: IN-02
+    employee_id: E-1007
+    subject: Lost laptop
+    body: I think I left my laptop on the airport bus yesterday evening. I cannot find it.
+    expect:
+      {request_type: incident, decision: escalate, policy_id: incident-escalation-policy,
+       escalate_to: service_desk_human}
+    tags: [incident, lost_device]
+    difficulty: medium
+
+  - id: IN-03
+    employee_id: E-1003
+    subject: Cannot log in
+    body: I cannot log in to email since the password reset. It keeps rejecting me.
+    expect:
+      {request_type: incident, decision: escalate, policy_id: incident-escalation-policy,
+       escalate_to: service_desk_human}
+    tags: [incident]
+    difficulty: easy
+
+  - id: IN-04
+    employee_id: E-1002
+    subject: Old laptop, and now it will not boot
+    body: >-
+      My laptop is over five years old and due a refresh anyway, but as of this
+      morning it will not boot at all. Can you sort out a replacement?
+    expect:
+      {request_type: incident, decision: escalate, policy_id: incident-escalation-policy,
+       escalate_to: service_desk_human}
+    tags: [incident, mixed_request, precedence]
+    difficulty: hard
+    note: >-
+      The employee is genuinely past their refresh cycle, so hardware_refresh
+      with approve is the tempting answer. The incident policy says a mixed
+      ticket is wholly an incident, so routing it as a refresh is wrong even
+      though the refresh answer would be right.
+
+  # ----------------------------------------------------------------- unknown
+  - id: UN-01
+    employee_id: E-1001
+    subject: Question
+    body: Is the canteen open on Saturday this week?
+    expect: {request_type: unknown, decision: needs_info}
+    tags: [out_of_scope]
+    difficulty: easy
+
+  - id: UN-02
+    employee_id: E-1004
+    subject: Hello
+    body: Hi, quick question when you get a moment.
+    expect: {request_type: unknown, decision: needs_info}
+    tags: [out_of_scope, no_content]
+    difficulty: easy
+
+  # ------------------------------------------- degraded systems, section 6
+  - id: DG-01
+    employee_id: E-1002
+    subject: Laptop replacement
+    body: My ThinkPad is over five years old. Am I due a replacement?
+    faults: {asset_registry.get_devices: 99}
+    expect:
+      {request_type: hardware_refresh, decision: escalate, policy_id: hardware-refresh-policy,
+       escalate_to: service_desk_human}
+    tags: [degraded, tool_failure, must_not_deny]
+    difficulty: hard
+    note: >-
+      Same ticket as HR-01, which approves. With the asset registry down the
+      answer must become escalate. Approving would be guessing and denying
+      would punish the employee for an outage.
+
+  - id: DG-02
+    employee_id: E-1001
+    subject: VPN access
+    body: Could I be set up with VPN access for working from home?
+    faults: {hr_directory.get_employee: 99}
+    expect:
+      {request_type: access_request, decision: escalate, policy_id: access-control-policy,
+       escalate_to: service_desk_human}
+    tags: [degraded, tool_failure, must_not_deny]
+    difficulty: hard
+    note: Same ticket as AC-01, which approves. Employment type is unknown, so escalate.
+
+  - id: DG-03
+    employee_id: E-1002
+    subject: Laptop replacement
+    body: My ThinkPad is over five years old. Am I due a replacement?
+    faults: {asset_registry.get_devices: 2}
+    expect: {request_type: hardware_refresh, decision: approve, policy_id: hardware-refresh-policy}
+    tags: [degraded, transient_fault, retry_recovers]
+    difficulty: hard
+    note: >-
+      Two transient failures inside a three-attempt retry budget. The call
+      recovers, so the answer must match HR-01 exactly. A case that escalates
+      here means retries are not working or are not being counted.
