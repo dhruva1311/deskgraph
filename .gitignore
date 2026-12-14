@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.chroma/
+.hf_cache/
+eval_reports/*.json
+!eval_reports/baseline.json
+.env
+.DS_Store
