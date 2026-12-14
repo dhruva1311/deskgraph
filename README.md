@@ -59,6 +59,37 @@ the catalogue, which the keyword stub has no vocabulary for. It stays in the
 suite because the gap between a stub run and a real-model run on the same
 cases *is* the model's contribution, and both numbers are reportable.
 
+### What a real model changes
+
+The same 48 cases through `qwen2.5vl:3b` on Ollama, CPU only
+([full report](experiments/results/eval-ollama-qwen2.5vl-3b.md)):
+
+| | Stub | qwen2.5vl:3b |
+| --- | ---: | ---: |
+| Cases passed | 47 / 48 (97.9%) | 38 / 48 (79.2%) |
+| Classification accuracy | 100.0% | 95.8% |
+| Decision accuracy | 97.9% | 83.3% |
+| Citation accuracy | 100.0% | 95.7% |
+| Guardrail trip rate | 0.0% | 14.6% |
+| Latency mean | 113 ms | 35,573 ms |
+
+A 3.8B model scoring below a keyword stub on a rule-shaped task is the
+expected result, and the useful part is *how* it loses. Nine of its ten
+failures are over-caution — escalating or asking for more information where
+the policy entailed a clear decision — and seven of those are the guardrail
+firing, the model having proposed something the policy engine would not
+support. **No employee was told "no" on a request the policy allows.**
+
+The tenth is the one that matters. `IN-04` was approved outright when it
+should have gone to a human, and the harness attributes it to `classify`,
+not to `decide`: the ticket was misrouted to the hardware-refresh workflow,
+so the policy engine checked it against the refresh rules and agreed with
+the model. **The guardrail protects the decision, not the routing.** It can
+only check an answer against the policy it was told applies, and a bad route
+hands it the wrong policy. That is an argument for a second check at the
+routing boundary, and it is open work rather than something this repository
+already solves.
+
 **Retrieval** was tuned against a separate 25-probe set rather than by taste:
 
 | Model | Dim | R@1 | R@3 | MRR | Query |
