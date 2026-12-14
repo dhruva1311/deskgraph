@@ -1,0 +1,66 @@
+{
+  "chunk_strategy": "markdown_section",
+  "chunk_size": 400,
+  "chunk_overlap": 60,
+  "probes": 25,
+  "rows": [
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "dim": 384,
+      "chunks": 36,
+      "recall@1": 0.88,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.9333,
+      "mean_gold_score": 0.7891,
+      "load_s": 17.12,
+      "build_s": 5.19,
+      "query_ms_mean": 89.0,
+      "misses": []
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dim": 384,
+      "chunks": 36,
+      "recall@1": 0.88,
+      "recall@3": 0.96,
+      "recall@5": 1.0,
+      "mrr": 0.9233,
+      "mean_gold_score": 0.6495,
+      "load_s": 1.83,
+      "build_s": 4.9,
+      "query_ms_mean": 104.81,
+      "misses": []
+    },
+    {
+      "model": "sentence-transformers/all-mpnet-base-v2",
+      "dim": 768,
+      "chunks": 36,
+      "recall@1": 0.84,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.92,
+      "mean_gold_score": 0.6694,
+      "load_s": 36.79,
+      "build_s": 14.23,
+      "query_ms_mean": 172.75,
+      "misses": []
+    },
+    {
+      "model": "sentence-transformers/paraphrase-MiniLM-L3-v2",
+      "dim": 384,
+      "chunks": 36,
+      "recall@1": 0.72,
+      "recall@3": 0.96,
+      "recall@5": 0.96,
+      "mrr": 0.8333,
+      "mean_gold_score": 0.6003,
+      "load_s": 51.18,
+      "build_s": 4.5,
+      "query_ms_mean": 190.26,
+      "misses": [
+        "how old does a laptop have to be before I can replace it"
+      ]
+    }
+  ]
+}

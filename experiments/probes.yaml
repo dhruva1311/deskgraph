@@ -1,0 +1,42 @@
+# Retrieval probe set.
+#
+# Each probe is a question a ticket could imply, paired with the section that
+# answers it. `section_contains` is matched against the chunk's section
+# heading, so a probe is satisfied only by the right clause of the right
+# document, not merely by the right document.
+#
+# These are separate from golden/tickets.yaml on purpose. The golden suite
+# measures the whole agent and would move for a dozen reasons; this set
+# isolates retrieval so that a chunking or embedding change can be attributed.
+
+probes:
+  - {query: "how old does a laptop have to be before I can replace it", policy: hardware-refresh-policy, section_contains: "Standard refresh cycles"}
+  - {query: "what battery health qualifies for a replacement battery", policy: hardware-refresh-policy, section_contains: "Battery exception"}
+  - {query: "do contractors follow a different laptop refresh cycle", policy: hardware-refresh-policy, section_contains: "Contractor variation"}
+  - {query: "is a stolen laptop handled as a refresh request", policy: hardware-refresh-policy, section_contains: "Damage, loss and theft"}
+  - {query: "what if the device is not in the asset registry", policy: hardware-refresh-policy, section_contains: "Devices not on record"}
+  - {query: "which devices are covered by the refresh policy", policy: hardware-refresh-policy, section_contains: "Scope"}
+
+  - {query: "how many monitors is a grade G3 employee entitled to", policy: peripherals-policy, section_contains: "Monitor entitlement by grade"}
+  - {query: "am I entitled to a docking station and a headset", policy: peripherals-policy, section_contains: "Docks, keyboards, mice and headsets"}
+  - {query: "do retired devices count against my entitlement", policy: peripherals-policy, section_contains: "Counting what is already issued"}
+  - {query: "how often are monitors replaced", policy: peripherals-policy, section_contains: "Refresh of peripherals"}
+
+  - {query: "what happens when software is not in the approved catalogue", policy: software-licensing-policy, section_contains: "Approved catalogue"}
+  - {query: "at what cost does a licence need line manager approval", policy: software-licensing-policy, section_contains: "Cost threshold for manager approval"}
+  - {query: "why would free software still need a security review", policy: software-licensing-policy, section_contains: "Security review flag"}
+  - {query: "can interns be given paid software licences", policy: software-licensing-policy, section_contains: "Interns and non-permanent staff"}
+  - {query: "are unused licences reclaimed automatically", policy: software-licensing-policy, section_contains: "Renewal and reclaim"}
+
+  - {query: "who can be granted vpn remote access", policy: access-control-policy, section_contains: "Remote access"}
+  - {query: "can I be given local administrator rights on my laptop", policy: access-control-policy, section_contains: "Local administrator rights"}
+  - {query: "who approves access to the production database", policy: access-control-policy, section_contains: "Production system access"}
+  - {query: "what should happen if an entitlement system is unavailable", policy: access-control-policy, section_contains: "When an entitlement system is unavailable"}
+  - {query: "how are contractors added to the source control organisation", policy: access-control-policy, section_contains: "Source control organisation access"}
+
+  - {query: "what counts as a severity 1 incident", policy: incident-escalation-policy, section_contains: "Severity"}
+  - {query: "does the automated service desk close incidents itself", policy: incident-escalation-policy, section_contains: "Automation boundary"}
+  - {query: "where are lost and stolen devices routed", policy: incident-escalation-policy, section_contains: "Escalation path"}
+
+  - {query: "can company files be kept on a personal phone", policy: data-security-policy, section_contains: "Personal devices"}
+  - {query: "what is classified as restricted data", policy: data-security-policy, section_contains: "Data classification"}
