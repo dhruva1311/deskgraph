@@ -1,0 +1,15 @@
+{
+  "_comment": "Synthetic software catalogue. Costs are annual, per seat, in INR.",
+  "licences": [
+    {"name": "figma", "annual_cost_inr": 36000, "security_review_required": false, "approved_catalogue": true},
+    {"name": "datagrip", "annual_cost_inr": 18000, "security_review_required": false, "approved_catalogue": true},
+    {"name": "notion", "annual_cost_inr": 9600, "security_review_required": false, "approved_catalogue": true},
+    {"name": "obsidian", "annual_cost_inr": 0, "security_review_required": false, "approved_catalogue": true},
+    {"name": "jetbrains all products pack", "annual_cost_inr": 72000, "security_review_required": false, "approved_catalogue": true},
+    {"name": "tableau", "annual_cost_inr": 96000, "security_review_required": false, "approved_catalogue": true},
+    {"name": "wireshark", "annual_cost_inr": 0, "security_review_required": true, "approved_catalogue": true},
+    {"name": "chatgpt plus", "annual_cost_inr": 24000, "security_review_required": true, "approved_catalogue": true},
+    {"name": "postman", "annual_cost_inr": 15000, "security_review_required": false, "approved_catalogue": true},
+    {"name": "docker desktop", "annual_cost_inr": 21000, "security_review_required": false, "approved_catalogue": true}
+  ]
+}

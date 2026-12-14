@@ -1,0 +1,33 @@
+{
+  "_comment": "Synthetic asset records. Ages are meaningful against config.EVAL_ASOF (2026-12-01).",
+  "assets": [
+    {"asset_id": "A-5001", "owner_id": "E-1001", "device_class": "laptop", "model": "MacBook Pro 14", "purchase_date": "2024-08-01", "warranty_end": "2027-08-01", "status": "active", "battery_health_pct": 88},
+    {"asset_id": "A-5002", "owner_id": "E-1002", "device_class": "laptop", "model": "ThinkPad X1 Carbon", "purchase_date": "2021-03-01", "warranty_end": "2024-03-01", "status": "active", "battery_health_pct": 61},
+    {"asset_id": "A-5003", "owner_id": "E-1003", "device_class": "laptop", "model": "MacBook Air 13", "purchase_date": "2023-02-01", "warranty_end": "2026-02-01", "status": "active", "battery_health_pct": 79},
+    {"asset_id": "A-5004", "owner_id": "E-1004", "device_class": "laptop", "model": "ThinkPad T14", "purchase_date": "2026-06-10", "warranty_end": "2029-06-10", "status": "active", "battery_health_pct": 100},
+    {"asset_id": "A-5005", "owner_id": "E-1005", "device_class": "laptop", "model": "MacBook Pro 16", "purchase_date": "2024-01-15", "warranty_end": "2027-01-15", "status": "active", "battery_health_pct": 52},
+    {"asset_id": "A-5006", "owner_id": "E-1006", "device_class": "laptop", "model": "Dell Latitude 5430", "purchase_date": "2023-04-01", "warranty_end": "2026-04-01", "status": "active", "battery_health_pct": 74},
+    {"asset_id": "A-5007", "owner_id": "E-1007", "device_class": "laptop", "model": "ThinkPad E14", "purchase_date": "2025-09-01", "warranty_end": "2028-09-01", "status": "active", "battery_health_pct": 94},
+    {"asset_id": "A-5008", "owner_id": "E-1008", "device_class": "laptop", "model": "MacBook Air 13", "purchase_date": "2026-09-05", "warranty_end": "2029-09-05", "status": "active", "battery_health_pct": 99},
+    {"asset_id": "A-5009", "owner_id": "E-1009", "device_class": "laptop", "model": "MacBook Pro 14", "purchase_date": "2022-06-01", "warranty_end": "2025-06-01", "status": "active", "battery_health_pct": 70},
+    {"asset_id": "A-5010", "owner_id": "E-1010", "device_class": "laptop", "model": "Dell Latitude 5420", "purchase_date": "2021-01-20", "warranty_end": "2024-01-20", "status": "active", "battery_health_pct": 58},
+    {"asset_id": "A-5011", "owner_id": "M-2001", "device_class": "laptop", "model": "MacBook Pro 16", "purchase_date": "2023-05-01", "warranty_end": "2026-05-01", "status": "active", "battery_health_pct": 83},
+    {"asset_id": "A-5012", "owner_id": "M-2002", "device_class": "laptop", "model": "MacBook Pro 14", "purchase_date": "2025-02-01", "warranty_end": "2028-02-01", "status": "active", "battery_health_pct": 91},
+    {"asset_id": "A-5013", "owner_id": "M-2003", "device_class": "laptop", "model": "MacBook Pro 16", "purchase_date": "2024-10-01", "warranty_end": "2027-10-01", "status": "active", "battery_health_pct": 86},
+    {"asset_id": "A-5014", "owner_id": "M-3001", "device_class": "laptop", "model": "MacBook Pro 16", "purchase_date": "2026-01-10", "warranty_end": "2029-01-10", "status": "active", "battery_health_pct": 97},
+    {"asset_id": "A-5015", "owner_id": "E-1007", "device_class": "laptop", "model": "ThinkPad T480", "purchase_date": "2021-01-01", "warranty_end": "2024-01-01", "status": "retired", "battery_health_pct": 41},
+
+    {"asset_id": "A-6001", "owner_id": "E-1001", "device_class": "monitor", "model": "Dell U2720Q", "purchase_date": "2024-08-01", "warranty_end": "2029-08-01", "status": "active", "battery_health_pct": null},
+    {"asset_id": "A-6002", "owner_id": "E-1002", "device_class": "monitor", "model": "Dell U2419H", "purchase_date": "2021-03-01", "warranty_end": "2026-03-01", "status": "active", "battery_health_pct": null},
+    {"asset_id": "A-6003", "owner_id": "E-1003", "device_class": "monitor", "model": "Dell U2720Q", "purchase_date": "2023-02-01", "warranty_end": "2028-02-01", "status": "active", "battery_health_pct": null},
+    {"asset_id": "A-6004", "owner_id": "E-1009", "device_class": "monitor", "model": "Dell U2720Q", "purchase_date": "2022-06-01", "warranty_end": "2027-06-01", "status": "active", "battery_health_pct": null},
+    {"asset_id": "A-6005", "owner_id": "E-1009", "device_class": "monitor", "model": "Dell U2723DE", "purchase_date": "2023-09-01", "warranty_end": "2028-09-01", "status": "active", "battery_health_pct": null},
+    {"asset_id": "A-6006", "owner_id": "M-2001", "device_class": "monitor", "model": "Dell U2723DE", "purchase_date": "2023-05-01", "warranty_end": "2028-05-01", "status": "active", "battery_health_pct": null},
+
+    {"asset_id": "A-7001", "owner_id": "E-1002", "device_class": "phone", "model": "iPhone 13", "purchase_date": "2023-02-01", "warranty_end": "2025-02-01", "status": "active", "battery_health_pct": 72},
+    {"asset_id": "A-7002", "owner_id": "M-2001", "device_class": "phone", "model": "iPhone 15", "purchase_date": "2025-10-01", "warranty_end": "2027-10-01", "status": "active", "battery_health_pct": 95},
+
+    {"asset_id": "A-8001", "owner_id": "E-1001", "device_class": "dock", "model": "CalDigit TS4", "purchase_date": "2024-08-01", "warranty_end": "2027-08-01", "status": "active", "battery_health_pct": null},
+    {"asset_id": "A-8002", "owner_id": "E-1009", "device_class": "dock", "model": "CalDigit TS4", "purchase_date": "2022-06-01", "warranty_end": "2025-06-01", "status": "active", "battery_health_pct": null}
+  ]
+}

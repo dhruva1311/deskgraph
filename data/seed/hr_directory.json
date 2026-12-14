@@ -1,0 +1,19 @@
+{
+  "_comment": "Synthetic HR records. No real person is represented.",
+  "employees": [
+    {"employee_id": "E-1001", "name": "Aarti Menon", "grade": "G2", "department": "Engineering", "employment_type": "full_time", "manager_id": "M-2001", "location": "Bengaluru", "start_date": "2024-07-15"},
+    {"employee_id": "E-1002", "name": "Rohan Shetty", "grade": "G4", "department": "Engineering", "employment_type": "full_time", "manager_id": "M-2001", "location": "Bengaluru", "start_date": "2021-02-01"},
+    {"employee_id": "E-1003", "name": "Priya Nair", "grade": "G3", "department": "Design", "employment_type": "full_time", "manager_id": "M-2002", "location": "Pune", "start_date": "2023-01-09"},
+    {"employee_id": "E-1004", "name": "Vikram Rao", "grade": "G1", "department": "Engineering", "employment_type": "full_time", "manager_id": "M-2001", "location": "Bengaluru", "start_date": "2026-06-01"},
+    {"employee_id": "E-1005", "name": "Sana Iqbal", "grade": "G5", "department": "Data", "employment_type": "full_time", "manager_id": "M-2003", "location": "Bengaluru", "start_date": "2019-11-04"},
+    {"employee_id": "E-1006", "name": "Daniel Fernandes", "grade": "G3", "department": "Engineering", "employment_type": "contractor", "manager_id": "M-2001", "location": "Remote", "start_date": "2024-03-18"},
+    {"employee_id": "E-1007", "name": "Meera Krishnan", "grade": "G2", "department": "Support", "employment_type": "full_time", "manager_id": "M-2002", "location": "Chennai", "start_date": "2025-08-11"},
+    {"employee_id": "E-1008", "name": "Arjun Pillai", "grade": "G1", "department": "Engineering", "employment_type": "intern", "manager_id": "M-2001", "location": "Bengaluru", "start_date": "2026-09-01"},
+    {"employee_id": "E-1009", "name": "Kavya Reddy", "grade": "G4", "department": "Data", "employment_type": "full_time", "manager_id": "M-2003", "location": "Hyderabad", "start_date": "2022-05-23"},
+    {"employee_id": "E-1010", "name": "Imran Sheikh", "grade": "G3", "department": "Engineering", "employment_type": "contractor", "manager_id": "M-2003", "location": "Remote", "start_date": "2025-01-06"},
+    {"employee_id": "M-2001", "name": "Nandita Bose", "grade": "M2", "department": "Engineering", "employment_type": "full_time", "manager_id": "M-3001", "location": "Bengaluru", "start_date": "2018-04-02"},
+    {"employee_id": "M-2002", "name": "Suresh Gowda", "grade": "M1", "department": "Design", "employment_type": "full_time", "manager_id": "M-3001", "location": "Pune", "start_date": "2020-09-14"},
+    {"employee_id": "M-2003", "name": "Lakshmi Iyer", "grade": "M2", "department": "Data", "employment_type": "full_time", "manager_id": "M-3001", "location": "Bengaluru", "start_date": "2017-06-19"},
+    {"employee_id": "M-3001", "name": "Rajesh Varma", "grade": "M3", "department": "Technology", "employment_type": "full_time", "manager_id": null, "location": "Bengaluru", "start_date": "2015-01-05"}
+  ]
+}
